@@ -1,0 +1,293 @@
+<Window
+    x:Class="Windows_VNC_and_RDP_1.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Windows App">
+
+    <Grid Background="{StaticResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- Left Navigation Panel -->
+        <Border Grid.Column="0" 
+                Background="{StaticResource SystemControlBackgroundBaseMediumBrush}"
+                BorderBrush="{StaticResource SystemControlStrokeBaseMediumLowBrush}"
+                BorderThickness="0,0,1,0">
+            <StackPanel Margin="16,20">
+                <!-- App Title -->
+                <TextBlock Text="Windows App" 
+                           FontSize="20" 
+                   FontWeight="SemiBold"
+                           Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"
+                           Margin="0,0,0,20"/>
+                
+                <!-- Navigation Buttons -->
+                <StackPanel Spacing="4">
+                    <Button x:Name="FavoritesButton" 
+                            Style="{StaticResource SelectedNavigationButtonStyle}"
+                            Click="NavigationButton_Click"
+                            Tag="Favorites">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE734;" FontSize="16" Foreground="{StaticResource SystemAccentColor}"/>
+                            <TextBlock Text="Favorites" VerticalAlignment="Center" Foreground="{StaticResource SystemAccentColor}"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button x:Name="DevicesButton" 
+                            Style="{StaticResource NavigationButtonStyle}"
+                            Click="NavigationButton_Click"
+                            Tag="Devices">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE7F8;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            <TextBlock Text="Devices" VerticalAlignment="Center" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button x:Name="AppsButton" 
+                            Style="{StaticResource NavigationButtonStyle}"
+                            Click="NavigationButton_Click"
+                            Tag="Apps">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE71D;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                                <TextBlock Text="Apps" VerticalAlignment="Center" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                    
+                    <Button x:Name="AddButton" 
+                            Style="{StaticResource NavigationButtonStyle}"
+                            Click="AddButton_Click"
+                            Tag="Add">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE710;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            <TextBlock Text="Add" VerticalAlignment="Center" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                
+                <!-- Bottom Navigation -->
+                <StackPanel VerticalAlignment="Bottom" Margin="0,40,0,0" Spacing="4">
+                    <Button x:Name="SettingsButton" 
+                            Style="{StaticResource NavigationButtonStyle}"
+                            Click="SettingsButton_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE713;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            <TextBlock Text="Settings" VerticalAlignment="Center" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button x:Name="FeedbackButton" 
+                            Style="{StaticResource NavigationButtonStyle}"
+                            Click="FeedbackButton_Click">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE8BD;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                                <TextBlock Text="Feedback" VerticalAlignment="Center" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+                    </StackPanel>
+        </Border>
+        
+        <!-- Main Content Area -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32,20">
+                <!-- Header -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock x:Name="PageTitle" 
+                               Text="Favorites" 
+                               FontSize="32" 
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"
+                               VerticalAlignment="Center"/>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Button x:Name="UserProfileButton" 
+                                Background="Transparent" 
+                                BorderThickness="0"
+                                Click="UserProfileButton_Click">
+                            <Ellipse Width="32" Height="32" Fill="{StaticResource SystemAccentColor}"/>
+                        </Button>
+                        <Button x:Name="HelpButton" 
+                                Background="Transparent" 
+                                BorderThickness="0"
+                                Click="HelpButton_Click">
+                            <FontIcon Glyph="&#xE897;" FontSize="20" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                        </Button>
+                        <Button x:Name="NotificationsButton" 
+                                Background="Transparent" 
+                                BorderThickness="0"
+                                Click="NotificationsButton_Click">
+                            <FontIcon Glyph="&#xE7E7;" FontSize="20" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                        </Button>
+        </StackPanel>
+                </Grid>
+                
+                <!-- Favorites Content -->
+                <StackPanel x:Name="FavoritesContent" Visibility="Visible">
+                    <!-- Devices Section -->
+                    <StackPanel Margin="0,0,0,30">
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+
+                            <TextBlock Text="Devices" 
+                                       FontSize="20" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"/>
+                            
+
+                            <HyperlinkButton Grid.Column="1" 
+                                             Content="See all >" 
+                                             Foreground="{StaticResource SystemAccentColor}"
+                                             Click="SeeAllDevices_Click"/>
+                        </Grid>
+                        
+                        <!-- Devices Grid -->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="DevicesPanel" Orientation="Horizontal" Spacing="0">
+                                <!-- Sample Device Cards will be added here -->
+                            </StackPanel>
+                        </ScrollViewer>
+                        
+                        <!-- Navigation Arrows for Devices -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,8,0,0">
+                            <Button x:Name="DevicesPrevButton" 
+                                    Background="Transparent" 
+                                    BorderThickness="0"
+                                    Click="DevicesPrev_Click">
+                                <FontIcon Glyph="&#xE72B;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </Button>
+                            
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemAccentColor}"/>
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemControlStrokeBaseMediumBrush}"/>
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemControlStrokeBaseMediumBrush}"/>
+                            </StackPanel>
+                            
+
+                            <Button x:Name="DevicesNextButton" 
+                                    Background="Transparent" 
+                                    BorderThickness="0"
+                                    Click="DevicesNext_Click">
+                                <FontIcon Glyph="&#xE72A;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Apps Section -->
+                    <StackPanel>
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+
+                            <TextBlock Text="Apps" 
+                                       FontSize="20" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"/>
+                            
+
+                            <HyperlinkButton Grid.Column="1" 
+                                             Content="See all >" 
+                                             Foreground="{StaticResource SystemAccentColor}"
+                                             Click="SeeAllApps_Click"/>
+                        </Grid>
+                        
+                        <!-- Apps Grid -->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="AppsPanel" Orientation="Horizontal" Spacing="0">
+                                <!-- Sample App Cards will be added here -->
+                            </StackPanel>
+                        </ScrollViewer>
+                        
+                        <!-- Navigation Arrows for Apps -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,8,0,0">
+                            <Button x:Name="AppsPrevButton" 
+                                    Background="Transparent" 
+                                    BorderThickness="0"
+                                    Click="AppsPrev_Click">
+                                <FontIcon Glyph="&#xE72B;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </Button>
+                            
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemAccentColor}"/>
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemControlStrokeBaseMediumBrush}"/>
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource SystemControlStrokeBaseMediumBrush}"/>
+                            </StackPanel>
+                            
+
+                            <Button x:Name="AppsNextButton" 
+                                    Background="Transparent" 
+                                    BorderThickness="0"
+                                    Click="AppsNext_Click">
+                                <FontIcon Glyph="&#xE72A;" FontSize="16" Foreground="{StaticResource SystemControlForegroundBaseMediumBrush}"/>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Devices Content -->
+                <StackPanel x:Name="DevicesContent" Visibility="Collapsed">
+                    <TextBlock Text="All Devices" 
+                               FontSize="24" 
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"
+                               Margin="0,0,0,20"/>
+                    <ItemsControl x:Name="AllDevicesList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                </Grid>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+                
+                <!-- Apps Content -->
+                <StackPanel x:Name="AppsContent" Visibility="Collapsed">
+                    <TextBlock Text="All Apps" 
+                               FontSize="24" 
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource SystemControlForegroundBaseHighBrush}"
+                               Margin="0,0,0,20"/>
+                    <ItemsControl x:Name="AllAppsList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                </Grid>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
